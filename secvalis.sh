@@ -35,7 +35,7 @@ set -euo pipefail
 readonly API_URL_DEFAULT="https://api.secvalis.eu"
 # Agent version (K06 data provenance) — bump on significant script changes.
 # The server compares it with the latest one (separate "agent lifecycle" task → notify/self-update).
-readonly AGENT_VERSION="1.5.0"
+readonly AGENT_VERSION="1.5.1"
 readonly CURL_TIMEOUT=60           # seconds — timeout for short operations (metadata, info fetch)
 readonly CURL_UPLOAD_TIMEOUT=600   # seconds — payload upload timeout (rootfs JSON can be 50MB+)
 readonly TRIVY_TIMEOUT=1800        # seconds — Trivy scan timeout (30 min; Ubuntu Noble with apt cache = 10-15 min)
@@ -781,6 +781,13 @@ send_results() {
     }]
   }] }' "${scan_file}" > "${slim_file}"
 
+  # Trivy puts the hostname (/etc/hostname) into Target of OS packages. The mask is
+  # a separate step because the Kubernetes scanner shares the filter above verbatim.
+  if [ "${NO_HOSTNAME}" = true ]; then
+    jq '.Results |= map(if .Class == "os-pkgs" and ._sourceImage == null then .Target = .Type else . end)' \
+      "${slim_file}" > "${slim_file}.masked"
+    slim_file="${slim_file}.masked"
+  fi
 
   # K06 provenance: host time zone (IANA, fallback to abbreviation/UTC).
   local scan_tz

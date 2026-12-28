@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+
+- Fix: with `--no-hostname` the hostname could still be sent inside the Trivy result
+  (`Results[].Target` of OS packages). It is now replaced with the distribution name.
+
 ## 1.5.0
 
 - Agent 1.5.0: tryb lustra Trivy dla instancji on-prem
