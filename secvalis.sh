@@ -35,7 +35,7 @@ set -euo pipefail
 readonly API_URL_DEFAULT="https://api.secvalis.eu"
 # Agent version (K06 data provenance) — bump on significant script changes.
 # The server compares it with the latest one (separate "agent lifecycle" task → notify/self-update).
-readonly AGENT_VERSION="1.5.1"
+readonly AGENT_VERSION="1.5.2"
 readonly CURL_TIMEOUT=60           # seconds — timeout for short operations (metadata, info fetch)
 readonly CURL_UPLOAD_TIMEOUT=600   # seconds — payload upload timeout (rootfs JSON can be 50MB+)
 readonly TRIVY_TIMEOUT=1800        # seconds — Trivy scan timeout (30 min; Ubuntu Noble with apt cache = 10-15 min)
@@ -43,8 +43,8 @@ readonly TRIVY_TIMEOUT=1800        # seconds — Trivy scan timeout (30 min; Ubu
 # trivy_<version>_checksums.txt, verified with cosign before pinning.
 # Never "latest": a release published with stolen credentials (v0.69.4,
 # CVE-2026-33634) ships a matching checksums file. Bump procedure: doc.md.
-readonly TRIVY_VERSION="0.76.1"
-readonly TRIVY_CHECKSUMS_SHA256="885debc41b570179e81af560e5f393a66be29b9ff8c52915674f3eb2304c535d"
+readonly TRIVY_VERSION="0.77.0"
+readonly TRIVY_CHECKSUMS_SHA256="8bae635124385ea8e63dfbf5308ea30df8de6326a01be38368360b67de65977a"
 
 # ---------------------------------------------------------------------------
 # Global variables (populated by parse_args)

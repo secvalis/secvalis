@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.2
+
+- Trivy installed by the script is now 0.77.0 (was 0.76.1). An existing `trivy` in `PATH`
+  is still used as is.
+- No change in what the agent collects or sends.
+
 ## 1.5.1
 
 - Fix: with `--no-hostname` the hostname could still be sent inside the Trivy result
